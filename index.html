@@ -95,7 +95,7 @@
       padding: 24px 20px 30px 20px;
     }
 
-    .bg-video-container {
+    .bg-gradient-container {
       position: fixed;
       top: 0;
       left: 0;
@@ -103,19 +103,109 @@
       height: 100vh;
       overflow: hidden;
       z-index: -2;
+      background: linear-gradient(135deg, #021024, #052659, #0f4c75, #1b263b);
+      background-size: 400% 400%;
+      animation: oceanDepthLoop 18s ease infinite;
     }
 
-    .bg-video-container video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: brightness(1) contrast(1);
-      transition: opacity 1s ease-in-out, filter 0.8s ease;
-      opacity: 1;
+    @keyframes oceanDepthLoop {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
-    .bg-video-container video.fade-out {
-      opacity: 1;
+    .ocean-wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 100vh;
+      background-repeat: repeat-x;
+      background-position: bottom;
+      pointer-events: none;
+    }
+
+    .ocean-wave-1 {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,0 C150,90 350,-40 500,40 C650,120 900,10 1200,60 L1200,120 L0,120 Z' fill='rgba(0, 180, 216, 0.18)'/%3E%3C/svg%3E");
+      background-size: 50% 100%;
+      animation: waveDrift1 18s linear infinite;
+      z-index: -2;
+      opacity: 0.85;
+    }
+
+    .ocean-wave-2 {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,20 C200,100 400,0 600,60 C800,120 1000,20 1200,80 L1200,120 L0,120 Z' fill='rgba(0, 119, 182, 0.22)'/%3E%3C/svg%3E");
+      background-size: 60% 100%;
+      animation: waveDrift2 14s linear infinite reverse;
+      z-index: -2;
+      opacity: 0.75;
+    }
+
+    .ocean-wave-3 {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,40 C180,110 380,10 600,80 C820,150 1010,30 1200,50 L1200,120 L0,120 Z' fill='rgba(72, 202, 228, 0.12)'/%3E%3C/svg%3E");
+      background-size: 55% 100%;
+      animation: waveDrift3 22s linear infinite;
+      z-index: -2;
+      opacity: 0.65;
+    }
+
+    @keyframes waveDrift1 {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes waveDrift2 {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes waveDrift3 {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .gradient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.5;
+      pointer-events: none;
+      animation: orbFloat 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      top: -10%;
+      left: -10%;
+      width: 55vw;
+      height: 55vw;
+      background: radial-gradient(circle, #00b4d8, #03045e);
+      animation-duration: 18s;
+    }
+
+    .orb-2 {
+      bottom: -15%;
+      right: -10%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, #0077b6, #023e8a);
+      animation-duration: 22s;
+      animation-direction: alternate-reverse;
+    }
+
+    .orb-3 {
+      top: 20%;
+      left: 25%;
+      width: 45vw;
+      height: 45vw;
+      background: radial-gradient(circle, #48cae4, #0096c7);
+      animation-duration: 16s;
+      opacity: 0.35;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(50px, -40px) scale(1.1); }
+      100% { transform: translate(-30px, 50px) scale(0.95); }
     }
 
     .bg-overlay {
@@ -124,7 +214,7 @@
       left: 0;
       width: 100vw;
       height: 100vh;
-      background: rgba(0, 0, 0, 0.1);
+      background: rgba(0, 0, 0, 0.15);
       z-index: -1;
       pointer-events: none;
     }
@@ -1318,10 +1408,13 @@
 
   <audio id="bgAudio" loop src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3"></audio>
 
-  <div class="bg-video-container">
-    <video autoplay loop muted playsinline id="bgVideo">
-      <source src="oggy-bg.mp4" type="video/mp4">
-    </video>
+  <div class="bg-gradient-container">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="ocean-wave ocean-wave-1"></div>
+    <div class="ocean-wave ocean-wave-2"></div>
+    <div class="ocean-wave ocean-wave-3"></div>
   </div>
   <div class="bg-overlay"></div>
 
@@ -1612,29 +1705,7 @@
     let idleTimer = null;
     let activeObjectUrls = [];
 
-    const bgVideoList = [
-      "oggy-bg.mp4",
-      "https://www.image2url.com/r2/default/videos/1786355014073-b8f7d1c1-8ffb-41c3-aed8-3b92496e882f.mp4",
-      "https://www.image2url.com/r2/default/videos/1786624436629-74b428d5-c69b-4eed-934c-8beb57fac5d7.mp4"
-    ];
-    let currentVideoIndex = 0;
 
-    function rotateBackgroundVideo() {
-      const bgVideo = document.getElementById('bgVideo');
-      if (!bgVideo) return;
-
-      bgVideo.classList.add('fade-out');
-
-      setTimeout(() => {
-        currentVideoIndex = (currentVideoIndex + 1) % bgVideoList.length;
-        bgVideo.src = bgVideoList[currentVideoIndex];
-        bgVideo.load();
-        bgVideo.play().catch(err => console.log("Video Play Error:", err));
-        bgVideo.classList.remove('fade-out');
-      }, 1000);
-    }
-
-    setInterval(rotateBackgroundVideo, 10000);
 
     function resetIdleTimer() {
       document.body.classList.remove('idle-mode');
